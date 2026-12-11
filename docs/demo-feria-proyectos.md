@@ -75,13 +75,27 @@ Con `-Solo asistencia` o `-Solo inventario` se trabaja con un solo sistema.
 
 ## Guion sugerido para la exposición
 
-1. **Kiosco de Asistencia:** marca con un DNI de prueba (`90000101`, `90000204`, `90000302`, `90000403`) y muestra cómo aparece en el panel. Puedes cortar la red para mostrar que la marcación queda en la cola local y se envía al reconectar.
+1. **Kiosco de Asistencia:** marca con `90000103` o `90000303`. La demo los deja sin marcas de hoy, así que el kiosco registra su ENTRADA. Con cualquier otro DNI se registra la SALIDA, porque ya entraron. Para mostrar el modo sin conexión, apaga la API con `simular caida asistencia` (ver abajo), marca y vuelve a encenderla con `simular reconectar asistencia`. Desconectar la red no sirve si todo corre en `localhost`.
 2. **Reportes de Asistencia:** genera el reporte del rango de las últimas dos semanas en PDF o Excel. Se ven las tardanzas, las faltas y las marcaciones corregidas por el administrador (`editado` / `nuevo`).
 3. **Inventario:** escanea o escribe un código de barras de la demo (`2090000000016` laptop, `2090000000085` papel bond) y registra una salida a un área.
 4. **Alertas de stock:** muestra los artículos bajo el mínimo. El script lista cuáles quedaron en alerta. Registra una entrada para que una alerta se resuelva en vivo.
 5. **Reportes de Inventario:** filtra los movimientos por fecha o área y expórtalos.
 
 Los códigos de barras de la demo son EAN-13 válidos: puedes imprimirlos con cualquier generador de etiquetas para escanearlos con el lector.
+
+## Simulaciones para la exposición
+
+`scripts/demo/simular-demo.mjs` (en Windows también `scripts\demo\simular.cmd`) muestra en vivo lo que no se ve en la interfaz. Solo necesita Node y las APIs compiladas.
+
+| Comando | Qué hace |
+| :--- | :--- |
+| `simular estado` | Chequeo previo: APIs encendidas, DNI reservados sin marcas hoy, alertas y stock de la laptop. |
+| `simular caida asistencia` / `simular reconectar asistencia` | Apaga y vuelve a encender la API (también `inventario` o `ambas`). El cliente pasa a modo sin conexión y luego vacía su cola. |
+| `simular reenvio` | Envía a la API el lote de 3 marcas de un segundo kiosco y lo reenvía: la segunda vez inserta 0 y omite 3. |
+| `simular concurrencia [codigo]` | Dos equipos piden a la vez una salida que juntos superan el stock: una se acepta, la otra se rechaza y el stock no queda negativo. |
+| `simular reenvio-inventario [codigo]` | La misma compra enviada dos veces suma al stock una sola vez. |
+
+Lo que crean estas simulaciones son datos de demo (`demo-feria-` o artículos `2090`), y se borra al volver a cargar la demo. Después de ensayar, vuelve a cargar la demo y restablece los datos locales del kiosco, porque el ensayo usa los DNI reservados y el stock de la laptop. La contraseña se toma de `DEMO_PASSWORD`, de `SEED_ADMIN_PASSWORD` o es `admin123`.
 
 ## Linux / Docker
 

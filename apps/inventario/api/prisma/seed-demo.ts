@@ -227,7 +227,9 @@ async function main() {
       observations: 'Inventario inicial del almacen',
     });
 
-    for (let offset = DIAS_DE_HISTORIAL - 2; offset >= 0; offset--) {
+    // El historial termina ayer: asi el stock y las alertas no dependen de la hora en que se carga la demo,
+    // y los movimientos de "hoy" son solo los que se registran en vivo durante la exposicion.
+    for (let offset = DIAS_DE_HISTORIAL - 2; offset >= 1; offset--) {
       const fecha = sumarDias(hoy, -offset);
       const dia = new Date(`${fecha}T12:00:00Z`).getUTCDay();
       if (dia === 0) continue;

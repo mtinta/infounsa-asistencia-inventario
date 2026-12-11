@@ -40,6 +40,9 @@ const prisma = new PrismaClient({ adapter: new PrismaMariaDb(getMysqlConnectionO
 const DEMO_PREFIX = 'demo-feria-';
 const DIAS_DE_HISTORIAL = Number(process.env.DEMO_DIAS || 20);
 const SOLO_LIMPIAR = process.argv.includes('--limpiar');
+// Personas sin marcaciones "de hoy", reservadas para marcar en vivo durante la exposicion
+// (el kiosco registra ENTRADA si la persona no marco hoy y SALIDA si ya entro).
+const DNI_EN_VIVO = (process.env.DEMO_DNI_EN_VIVO || '90000103,90000303').split(',').map((d) => d.trim()).filter(Boolean);
 
 // Mismo id de sede que usa el seed base, para que el kiosco ya configurado la reconozca.
 const SEDE_PRINCIPAL = {
@@ -279,8 +282,10 @@ function generarMarcaciones(ids: Map<string, string>): Marcacion[] {
       const entrada = horaLima(fecha, minutosIngreso);
       const salida = horaLima(fecha, minutosSalida);
       const base = `${DEMO_PREFIX}ast-${p.dni}-${fecha}`;
+      // Se omite despues de consumir los numeros aleatorios, para no alterar los datos del resto del personal.
+      const reservadoHoy = fecha === hoy && DNI_EN_VIVO.includes(p.dni);
 
-      if (entrada <= ahora) {
+      if (entrada <= ahora && !reservadoHoy) {
         marcaciones.push({
           id_operacion_local: `${base}-in`,
           usuario_id: usuarioId,
@@ -295,7 +300,7 @@ function generarMarcaciones(ids: Map<string, string>): Marcacion[] {
 
       // Algunos olvidos de marcar salida que el administrador registra a mano (marcacion manual auditada).
       const olvidoSalida = aleatorio() < 0.03;
-      if (salida <= ahora) {
+      if (salida <= ahora && !reservadoHoy) {
         marcaciones.push({
           id_operacion_local: `${base}-out`,
           usuario_id: usuarioId,
@@ -375,7 +380,12 @@ async function main() {
   const hoy = hoyEnLima();
   const deHoy = marcaciones.filter((m) => m.id_operacion_local.includes(`-${hoy}-`)).length;
   console.log(`Demo de Asistencia lista: ${ids.size} trabajadores, ${marcaciones.length} marcaciones (${deHoy} de hoy, ${hoy}).`);
-  console.log('DNI de ejemplo para marcar en el kiosco: 90000101, 90000204, 90000302, 90000403.');
+  const enVivo = DNI_EN_VIVO.map((dni) => {
+    const p = PERSONAL.find((x) => x.dni === dni);
+    return p ? `${dni} (${p.nombres} ${p.paterno})` : dni;
+  });
+  console.log(`DNI reservados para marcar ENTRADA en vivo (sin marcas hoy): ${enVivo.join(', ')}.`);
+  console.log('Con cualquier otro DNI de la demo (90000101, 90000204, ...) el kiosco registra su SALIDA, porque ya entraron hoy.');
 }
 
 main()
