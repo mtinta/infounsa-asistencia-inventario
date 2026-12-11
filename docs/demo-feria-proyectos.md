@@ -15,6 +15,8 @@ Las fechas se calculan **respecto al día en que se ejecuta el script** (hora de
 
 ## Windows sin Docker (MySQL nativo)
 
+Para instalar desde cero en una PC con Windows (bases, `.env`, dependencias, APIs y clientes), sigue [levantar-demo-windows.md](levantar-demo-windows.md). Este apartado resume solo la carga de datos.
+
 ### Requisitos
 
 - Node.js 22.12 o superior (`node -v`) y pnpm (`npm install -g pnpm`).
