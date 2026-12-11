@@ -169,6 +169,8 @@ cd apps/inventario/desktop && npm run electron:dev
 
 Pruebas automáticas: `pnpm test` en la raíz, o `npm test` dentro de cada app.
 
+**3.8. Datos de demostración (Feria de Proyectos).** Para presentar el sistema con datos de ejemplo (personal, marcaciones, catálogo, movimientos y alertas), ejecuta `powershell -ExecutionPolicy Bypass -File scripts\demo\cargar-demo-feria.ps1` en Windows, o `npm run db:seed:demo` en cada API. Detalles en [docs/demo-feria-proyectos.md](docs/demo-feria-proyectos.md).
+
 ---
 
 ## 4. Scripts de servidores

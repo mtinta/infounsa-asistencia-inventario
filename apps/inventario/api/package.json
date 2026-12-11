@@ -6,6 +6,8 @@
     "build": "tsc",
     "clean": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.rmSync('tsconfig.tsbuildinfo',{force:true})\"",
     "db:seed": "tsx prisma/seed.ts",
+    "db:seed:demo": "tsx prisma/seed-demo.ts",
+    "db:seed:demo:limpiar": "tsx prisma/seed-demo.ts --limpiar",
     "start": "node dist/main.js",
     "dev": "tsc && node --watch dist/main.js",
     "postinstall": "prisma generate",
