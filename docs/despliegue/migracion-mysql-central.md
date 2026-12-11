@@ -80,7 +80,6 @@ Resultado:
 - Los scripts `prisma generate` deben ejecutarse antes de `npm run build`, porque el cliente generado no debe tratarse como fuente principal.
 - En Docker dev, los contenedores API ejecutan `npx prisma generate` al iniciar para que los bind mounts de `src` no oculten el cliente Prisma generado.
 - Las correcciones de revision cubren los riesgos detectados sobre los commits `02b399af`, `4df6e087`, `9880de97`, `d43184b4` y `f0c83836`.
-- WordPress conserva su base MariaDB separada y no forma parte de esta migracion central.
 
 ## Checklist deploy-ready de estructura MySQL
 

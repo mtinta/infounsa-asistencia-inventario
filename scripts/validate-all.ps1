@@ -1,8 +1,7 @@
 # scripts/validate-all.ps1
-# Runner local no-WordPress para validacion integrada del Sprint 04
+# Runner local de Asistencia e Inventario para validacion integrada del Sprint 04
 
 param(
-    [switch]$IncludePortalGeneral,
     [switch]$KeepServices
 )
 
@@ -13,10 +12,6 @@ $services = @(
     "inventario-db",
     "inventario-api"
 )
-
-if ($IncludePortalGeneral) {
-    $services += "portal-general"
-}
 
 $reportsDir = "qa/reports"
 $localPipelineDir = Join-Path $reportsDir "local-pipeline"
@@ -98,7 +93,7 @@ function Clear-DesktopSessionState {
 
 New-Item -ItemType Directory -Force -Path $reportsDir | Out-Null
 New-Item -ItemType Directory -Force -Path $localPipelineDir | Out-Null
-Set-Content -Path $summaryPath -Value "Resumen runner local no-WordPress - $(Get-Date -Format s)"
+Set-Content -Path $summaryPath -Value "Resumen runner local Asistencia/Inventario - $(Get-Date -Format s)"
 
 Write-Step "[0/4] Limpiando sesion y configuracion web local de los clientes desktop"
 Clear-DesktopSessionState
@@ -112,7 +107,7 @@ $env:ASISTENCIA_ADMINER_PORT = "8080"
 $env:INVENTARIO_ADMINER_PORT = "8081"
 
 Write-Host "==========================================================" -ForegroundColor Green
-Write-Host "INICIANDO VALIDACION LOCAL NO-WORDPRESS (SPRINT 04)" -ForegroundColor Green
+Write-Host "INICIANDO VALIDACION LOCAL ASISTENCIA/INVENTARIO (SPRINT 04)" -ForegroundColor Green
 Write-Host "==========================================================" -ForegroundColor Green
 Write-Host "Puertos API: asistencia=$asistenciaPort inventario=$inventarioPort" -ForegroundColor Yellow
 
@@ -122,11 +117,11 @@ try {
     Add-SummaryLine "Puertos API: asistencia=$asistenciaPort inventario=$inventarioPort"
     docker compose build @services
     if ($LASTEXITCODE -ne 0) {
-        throw "Fallo la construccion Docker de los servicios no-WordPress."
+        throw "Fallo la construccion Docker de los servicios de Asistencia e Inventario."
     }
     docker compose up -d --force-recreate @services
     if ($LASTEXITCODE -ne 0) {
-        throw "Fallo el arranque Docker de los servicios no-WordPress."
+        throw "Fallo el arranque Docker de los servicios de Asistencia e Inventario."
     }
 
     Write-Host "Esperando que las APIs respondan en sus puertos..." -ForegroundColor Yellow

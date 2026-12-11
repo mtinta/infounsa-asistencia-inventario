@@ -230,7 +230,7 @@ function Wait-Api {
 }
 
 Write-Log "Inicio de validacion Docker QA: $timestamp"
-Write-Log 'Alcance: Asistencia e Inventario; WordPress y portal fuera de alcance'
+Write-Log 'Alcance: Asistencia e Inventario'
 Write-Log "Compose: $ComposeFile"
 Write-Log "Opciones: contratos=$(-not $SkipContractTests), mysql=$(-not $SkipMySqlIntegration), resetData=$ResetData"
 
@@ -339,7 +339,7 @@ try {
 $summary = New-Object System.Collections.Generic.List[string]
 $summary.Add("# Validacion Docker QA Asistencia e Inventario - $timestamp")
 $summary.Add('')
-$summary.Add('Alcance: APIs Asistencia e Inventario con MySQL 8.4. WordPress y portal fuera de alcance.')
+$summary.Add('Alcance: APIs Asistencia e Inventario con MySQL 8.4.')
 $summary.Add('')
 $summary.Add('Orden: configuracion, build Docker, healthchecks, pruebas unitarias en contenedor, contratos Newman contra APIs reales, integracion MySQL idempotente y estado de servicios.')
 $summary.Add('')

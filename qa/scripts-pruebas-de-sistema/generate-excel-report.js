@@ -24,7 +24,7 @@ async function generateExcelReport() {
         const result = testCase ? testCase.results[testCase.results.length - 1] : null;
 
         // Extraer Código CPS
-        const cpsMatch = title.match(/(CPS-(?:RF|RNF)-(?:AST|INV|WEB)-\d+-\d+)/i);
+        const cpsMatch = title.match(/(CPS-(?:RF|RNF)-(?:AST|INV)-\d+-\d+)/i);
         const cpsCode = cpsMatch ? cpsMatch[1].toUpperCase() : 'N/A';
 
         // Determinar Módulo
@@ -34,8 +34,6 @@ async function generateExcelReport() {
           moduleName = 'Asistencia';
         } else if (fileLoc.includes('inventario') || title.includes('INV')) {
           moduleName = 'Inventario';
-        } else if (fileLoc.includes('portal') || title.includes('WEB')) {
-          moduleName = 'Portal Web';
         }
 
         // Determinar Tipo (RF vs RNF)
@@ -140,7 +138,7 @@ async function generateExcelReport() {
   });
 
   // Agrupar métricas
-  const modulesList = ['Inventario', 'Asistencia', 'Portal Web'];
+  const modulesList = ['Inventario', 'Asistencia'];
   const typesList = ['RF (Funcional)', 'RNF (No Funcional)'];
 
   let currentRowIdx = 11;

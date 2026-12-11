@@ -9,9 +9,6 @@ yarn-error.log*
 
 # Compilaciones y Salidas
 dist/
-# Excepciones para permitir carpetas dist en plugins de WordPress
-!apps/portal-web-infounsa/wordpress/wp-content/plugins/**/dist/
-!apps/portal-web-infounsa/wordpress/wp-content/plugins/**/dist/**
 build/
 coverage/
 .nyc_output
@@ -55,20 +52,8 @@ logs/
 docker-compose.override.yml
 .local-develop/
 
-# WordPress específico (apps/portal-web-infounsa/wordpress/)
-# Configuración local/sensible
-apps/portal-web-infounsa/wordpress/wp-config.php
-apps/portal-web-infounsa/wordpress/.htaccess
-# Cachés y archivos temporales
-apps/portal-web-infounsa/wordpress/wp-content/cache/
-apps/portal-web-infounsa/wordpress/wp-content/upgrade/
-apps/portal-web-infounsa/wordpress/wp-content/backups/
-apps/portal-web-infounsa/wordpress/wp-content/uploads/koko-analytics/
-apps/portal-web-infounsa/wordpress/wp-content/wflogs/
-
 # Electron compilaciones y descargas de instaladores grandes
 dist-electron/
-apps/portal-general/frontend/downloads/*.exe
 artifacts/
 
 # Salidas locales del pipeline y estado de herramientas de seguridad

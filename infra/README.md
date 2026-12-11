@@ -29,7 +29,6 @@ Para garantizar la seguridad de los datos de la plataforma institucional, la inf
 
 1. **`asistencia-net`**: Red aislada dedicada para la base de datos central MySQL (`asistencia-db`), el backend API NestJS (`asistencia-api`) y su panel de control Adminer.
 2. **`inventario-net`**: Red aislada dedicada para la base de datos central MySQL (`inventario-db`), el backend API NestJS (`inventario-api`) y su panel de control Adminer.
-3. **`portal-net`**: Red de cara al usuario que orquesta el servidor Nginx del `portal-general`.
 
 ---
 

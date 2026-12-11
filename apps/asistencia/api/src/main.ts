@@ -15,10 +15,8 @@ import { ValidationPipe } from '@nestjs/common';
 import { WinstonModule } from 'nest-winston';
 import { logger } from './common/logging/winston.config';
 
-// Orígenes permitidos: Portal General (nginx), clientes Electron (null/app://)
+// Orígenes permitidos: clientes Electron (null/app://) y entornos de desarrollo
 const DEFAULT_ALLOWED_ORIGINS = [
-  'http://localhost:8000',   // Portal General (nginx dev)
-  'http://127.0.0.1:8000',
   'http://localhost:43000',  // API de Asistencia
   'http://localhost:5173',   // Vite dev (si aplica)
   'http://localhost:5174',   // Vite dev alternativo (asistencia)

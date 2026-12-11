@@ -2,7 +2,7 @@
 
 Fecha de definicion: 2026-09-16
 
-Este flujo aplica solamente a los sistemas **Asistencia** e **Inventario**: sus clientes EXE, APIs y bases MySQL. WordPress y el portal institucional no forman parte de esta validacion.
+Este flujo aplica solamente a los sistemas **Asistencia** e **Inventario**: sus clientes EXE, APIs y bases MySQL.
 
 ## Ramas y responsabilidades
 

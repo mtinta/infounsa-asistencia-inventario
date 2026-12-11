@@ -20,7 +20,6 @@ El alcance esta limitado a estas rutas:
 - `apps/inventario/api`
 - `apps/inventario/desktop`
 
-WordPress no se valida, escanea, inicia ni despliega con este runner.
 
 ## Ejecucion recomendada
 
@@ -64,7 +63,7 @@ $env:ASISTENCIA_INTEGRATION_DATABASE_URL = "mysql://usuario:password@127.0.0.1:3
 # Ejecutar solo el Compose QA, contratos Newman e integracion MySQL
 .\tools\dev\validate-docker-asistencia-inventario.ps1 -EnvFile .\qa\config\asistencia-inventario.docker.env -ResetData
 
-# Ejecutar ZAP contra una API local controlada, nunca contra WordPress
+# Ejecutar ZAP contra una API local controlada
 .\tools\dev\run-local-ci.ps1 -ZapTargetUrl "http://127.0.0.1:43001"
 
 # Repetir solo auditorias y escaneos de seguridad durante una correccion

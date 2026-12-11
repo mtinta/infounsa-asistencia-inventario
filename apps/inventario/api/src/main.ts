@@ -8,8 +8,6 @@ import { logger } from './config/winston.config';
 
 // Orígenes permitidos
 const DEFAULT_ALLOWED_ORIGINS = [
-  'http://localhost:8000',   // Portal General (nginx)
-  'http://127.0.0.1:8000',
   'http://localhost:43001',  // API de Inventario
   'http://localhost:5173',   // Vite dev (si aplica)
 ];

@@ -225,7 +225,6 @@ function Invoke-SecurityToolVersion {
 Write-Log "Local CI started: $timestamp"
 Write-Log "Repository: $repoRoot"
 Write-Log "Scope: apps/asistencia/{api,desktop} and apps/inventario/{api,desktop}"
-Write-Log "WordPress is outside this pipeline scope"
 Write-Log "Options: SkipDockerBuild=$SkipDockerBuild RunDockerQa=$RunDockerQa BuildInstallers=$BuildInstallers RunMySqlIntegration=$RunMySqlIntegration StrictSecurity=$StrictSecurity SecurityOnly=$SecurityOnly"
 
 $appSpecs = @(
@@ -313,7 +312,7 @@ if ($RunDockerQa) {
     Invoke-External -Stage "runtime" -Name "docker-qa-asistencia-inventario" -FilePath "powershell.exe" -ArgumentList $dockerQaArguments -WorkingDirectory $repoRoot -OutputFile (Join-Path $runDir "docker-qa-runner.log") | Out-Null
   }
 } else {
-  Add-Result -Stage "runtime" -Name "docker-qa-asistencia-inventario" -Status "SKIP" -Notes "usar -RunDockerQa con un env QA local; WordPress queda fuera de alcance"
+  Add-Result -Stage "runtime" -Name "docker-qa-asistencia-inventario" -Status "SKIP" -Notes "usar -RunDockerQa con un env QA local"
   Write-Log "SKIP [runtime] docker-qa-asistencia-inventario"
 }
 } else {
@@ -412,9 +411,6 @@ if (-not [string]::IsNullOrWhiteSpace($ZapTargetUrl)) {
     if ($zapUri.Scheme -notin @("http", "https") -or -not [string]::IsNullOrWhiteSpace($zapUri.UserInfo)) {
       throw "la URL debe ser HTTP(S) sin credenciales embebidas"
     }
-    if ($ZapTargetUrl -match "(?i)wordpress|portal-web-infounsa") {
-      throw "el objetivo WordPress esta fuera del alcance de este pipeline"
-    }
   } catch {
     $zapTargetValid = $false
     Add-Result -Stage "security" -Name "zap-target-validation" -Status "FAIL" -Notes $_.Exception.Message
@@ -435,7 +431,7 @@ if (-not [string]::IsNullOrWhiteSpace($ZapTargetUrl)) {
     Add-Result -Stage "security" -Name "zap-availability" -Status "WARN" -Notes "no encontrado: $zapPath"
   }
 } else {
-  Add-Result -Stage "security" -Name "zap-quick-scan" -Status "SKIP" -Notes "definir -ZapTargetUrl para un servicio API local controlado; nunca WordPress"
+  Add-Result -Stage "security" -Name "zap-quick-scan" -Status "SKIP" -Notes "definir -ZapTargetUrl para un servicio API local controlado"
   Write-Log "SKIP [security] zap-quick-scan"
 }
 
@@ -477,7 +473,7 @@ if ($BuildInstallers) {
 $summary = New-Object System.Collections.Generic.List[string]
 $summary.Add("# Resultado del pipeline local CI/CD - $timestamp")
 $summary.Add("")
-$summary.Add("Alcance: Asistencia e Inventario: APIs, clientes desktop, Docker y bases MySQL aisladas. WordPress no se valida ni se inicia.")
+$summary.Add("Alcance: Asistencia e Inventario: APIs, clientes desktop, Docker y bases MySQL aisladas.")
 $summary.Add("")
 $summary.Add("## Orden ejecutado")
 $summary.Add("")

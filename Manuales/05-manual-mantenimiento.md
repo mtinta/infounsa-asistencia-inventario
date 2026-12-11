@@ -340,11 +340,10 @@ infounsa-asistencia-inventario/
 │   │   ├── api/               API de Asistencia (NestJS), :43000
 │   │   ├── desktop/           Kiosco de Asistencia (Electron)
 │   │   └── database/          Scripts SQL de referencia
-│   ├── inventario/
-│   │   ├── api/               API de Inventario (NestJS), :43001
-│   │   ├── desktop/           App de Inventario (Electron)
-│   │   └── database/init/     SQL del esquema y triggers
-│   └── portal-general/        Página de enlace (opcional)
+│   └── inventario/
+│       ├── api/               API de Inventario (NestJS), :43001
+│       ├── desktop/           App de Inventario (Electron)
+│       └── database/init/     SQL del esquema y triggers
 ├── packages/
 │   ├── shared-config/         MySQL, logs, guardas y roles
 │   ├── shared-types/          Tipos TypeScript comunes
@@ -473,7 +472,7 @@ Pantallas (`src/components/`):
 
 | Ruta | Qué contiene |
 | :--- | :--- |
-| `docker-compose.yml` | Entorno de desarrollo/pruebas: bases MySQL, APIs, Adminer y portal general |
+| `docker-compose.yml` | Entorno de desarrollo/pruebas: bases MySQL, APIs y Adminer |
 | `docker-compose.prod.yml` | Producción con Docker (imágenes publicadas por el pipeline) |
 | `docker-compose.asistencia-inventario.qa.yml` | Entorno aislado para pruebas de calidad |
 | `infra/docker/` | Dockerfiles de las APIs y del cliente de Inventario |

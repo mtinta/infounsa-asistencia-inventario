@@ -4,7 +4,7 @@ Fecha de revision: 2026-09-16
 
 > **Estado:** documento historico para una alternativa de contenedores Windows. No es la ruta aprobada para produccion. La ruta aprobada se preparara en `release/windows-native-services` con servicios nativos de Windows; consulte [el flujo de ramas y validacion](./flujo-docker-qa-y-windows-nativo.md).
 
-Este documento aplica unicamente a las APIs de **Asistencia** e **Inventario**, sus bases MySQL y los contenedores Windows. WordPress queda fuera de alcance.
+Este documento aplica unicamente a las APIs de **Asistencia** e **Inventario**, sus bases MySQL y los contenedores Windows.
 
 ## Arquitectura de produccion
 

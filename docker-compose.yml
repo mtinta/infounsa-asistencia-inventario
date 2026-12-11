@@ -119,25 +119,10 @@ services:
     networks:
       - inventario-net
 
-  # ============================================================================
-  # PORTAL GENERAL (WEB)
-  # ============================================================================
-  portal-general:
-    image: nginx:alpine
-    container_name: portal-general
-    ports:
-      - "${PORTAL_PORT:-8000}:80"
-    volumes:
-      - ./apps/portal-general/frontend:/usr/share/nginx/html:ro
-    networks:
-      - portal-net
-
 networks:
   asistencia-net:
     driver: bridge
   inventario-net:
-    driver: bridge
-  portal-net:
     driver: bridge
 
 volumes:

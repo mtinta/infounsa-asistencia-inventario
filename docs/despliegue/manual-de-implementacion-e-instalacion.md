@@ -151,7 +151,7 @@ JWT_SECRET=c2VjdXJlX2p3dF9hc2lzdGVuY2lhX3NlY3JldF9rZXlfMjAyNg==
 ASISTENCIA_ADMINER_PORT=48080
 
 # Orígenes permitidos por CORS (separados por coma)
-ASISTENCIA_ALLOWED_ORIGINS=http://localhost:48000,http://127.0.0.1:48000,http://localhost:43000,http://localhost:5173,http://localhost:8088
+ASISTENCIA_ALLOWED_ORIGINS=http://localhost:43000,http://localhost:5173,http://localhost:8088
 
 # Límites del pool de conexiones MySQL
 ASISTENCIA_DB_CONNECTION_LIMIT=10
@@ -187,7 +187,7 @@ JWT_SECRET_INVENTARIO=c2VjdXJlX2p3dF9pbnZlbnRhcmlvX3NlY3JldF9rZXlfMjAyNg==
 INVENTARIO_ADMINER_PORT=48081
 
 # Orígenes permitidos por CORS (separados por coma)
-INVENTARIO_ALLOWED_ORIGINS=http://localhost:48000,http://127.0.0.1:48000,http://localhost:43001,http://localhost:5173,http://localhost:8088
+INVENTARIO_ALLOWED_ORIGINS=http://localhost:43001,http://localhost:5173,http://localhost:8088
 
 # Límites del pool de conexiones MySQL
 INVENTARIO_DB_CONNECTION_LIMIT=10

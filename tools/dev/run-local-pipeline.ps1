@@ -1,5 +1,4 @@
 param(
-  [switch]$IncludeWordPress,
   [switch]$SkipDockerBuild,
   [string]$ArtifactsDir = "qa/reports/local-pipeline",
   [switch]$InPlace
@@ -36,7 +35,6 @@ if (-not $InPlace) {
     "-ArtifactsDir",
     $artifactRoot
   )
-  if ($IncludeWordPress) { $argsList += "-IncludeWordPress" }
   if ($SkipDockerBuild) { $argsList += "-SkipDockerBuild" }
 
   & powershell @argsList
@@ -124,7 +122,7 @@ function Test-PortAvailable {
 
 Write-Log "Local pipeline started at $timestamp"
 Write-Log "Repository: $repoRoot"
-Write-Log "IncludeWordPress=$IncludeWordPress SkipDockerBuild=$SkipDockerBuild"
+Write-Log "SkipDockerBuild=$SkipDockerBuild"
 
 Invoke-Step -Name "validate-asistencia-api" -WorkingDirectory "$repoRoot/apps/asistencia/api" -Command "npm ci; if (`$LASTEXITCODE -ne 0) { exit `$LASTEXITCODE }; npx prisma validate; if (`$LASTEXITCODE -ne 0) { exit `$LASTEXITCODE }; npx prisma generate; if (`$LASTEXITCODE -ne 0) { exit `$LASTEXITCODE }; npm run build"
 Invoke-Step -Name "validate-inventario-api" -WorkingDirectory "$repoRoot/apps/inventario/api" -Command "npm ci; if (`$LASTEXITCODE -ne 0) { exit `$LASTEXITCODE }; npx prisma validate; if (`$LASTEXITCODE -ne 0) { exit `$LASTEXITCODE }; npx prisma generate; if (`$LASTEXITCODE -ne 0) { exit `$LASTEXITCODE }; npm run build"
@@ -159,20 +157,6 @@ if ((Test-PortAvailable 3000) -and (Test-PortAvailable 3001)) {
 } else {
   Add-Result -Name "test-newman-mock" -Status "WARN" -Notes "ports 3000 or 3001 are already in use; mock server not started"
   Write-Log "WARN test-newman-mock ports 3000 or 3001 are already in use"
-}
-
-if ($IncludeWordPress) {
-$phpLintCommand = @'
-if (-not (Get-Command php -ErrorAction SilentlyContinue)) { exit 127 }
-Get-ChildItem apps/portal-web-infounsa -Recurse -Filter *.php | ForEach-Object {
-  php -l $_.FullName
-  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-}
-'@
-  Invoke-Step -Name "validate-portal-web-infounsa" -Command $phpLintCommand
-} else {
-  Add-Result -Name "validate-portal-web-infounsa" -Status "SKIP" -Notes "WordPress validation intentionally skipped"
-  Write-Log "SKIP validate-portal-web-infounsa"
 }
 
 $markdown = @()
